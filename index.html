@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenAI for Student Founders</title>
+
+    <!-- DM Sans font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind config (CDN) - set DM Sans as default sans font -->
+    <script>
+      tailwind = window.tailwind || {};
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'DM Sans',
+                'ui-sans-serif',
+                'system-ui',
+                '-apple-system',
+                'Segoe UI',
+                'Roboto',
+                'Ubuntu',
+                'Cantarell',
+                'Noto Sans',
+                'Helvetica Neue',
+                'Arial',
+                'sans-serif',
+                'Apple Color Emoji',
+                'Segoe UI Emoji'
+              ]
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      html { scroll-behavior: smooth; }
+      /* iMessage-like blue */
+      bluetext { color: #007AFF; }
+      /* Shimmer for Thinking... */
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .shimmer {
+        background: linear-gradient(90deg, rgba(156,163,175,0.25), rgba(156,163,175,0.85), rgba(156,163,175,0.25));
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 1.4s linear infinite;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-white text-gray-900 antialiased">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 border-b border-gray-200 bg-white/80 backdrop-blur">
+      <div class="max-w-4xl mx-auto px-6 md:px-8">
+        <div class="relative">
+          <button id="nav-scroll-left" type="button" aria-label="Scroll left"
+                  class="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full text-gray-400 hover:text-gray-600 bg-white/80 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 8 8 12 12 16"></polyline>
+              <line x1="16" y1="12" x2="8" y2="12"></line>
+            </svg>
+          </button>
+          <nav id="top-nav" class="h-14 flex items-center gap-6 text-sm overflow-x-auto whitespace-nowrap px-8 scroll-smooth">
+            <!-- <a href="#section-1" class="font-medium text-gray-700 hover:text-gray-900"></a> -->
+            <button id="ai-tldr-trigger" type="button" class="shrink-0 font-medium text-gray-700 hover:text-gray-900">AI TLDR</button>
+            <a href="#proposal" class="shrink-0 font-medium text-gray-700 hover:text-gray-900">OpenAI for college startups</a>
+            <a href="#data" class="shrink-0 font-medium text-gray-700 hover:text-gray-900">Why should we care?</a>
+            <a href="#achievements" class="shrink-0 font-medium text-gray-700 hover:text-gray-900">Why Suyog?</a>
+            <a href="#cv" class="shrink-0 font-medium text-gray-700 hover:text-gray-900">CV</a>
+          </nav>
+          <button id="nav-scroll-right" type="button" aria-label="Scroll right"
+                  class="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-1.5 rounded-full text-gray-400 hover:text-gray-600 bg-white/80 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 16 16 12 12 8"></polyline>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-4xl mx-auto px-6 md:px-8">
+      <!-- Section 1: Name + one-liner -->
+      <section id="section-1" class="scroll-mt-24 py-6 md:py-5">
+        <h1 class="text-3xl md:text-4xl font-semibold tracking-tight leading-tight">
+          Suyog Savalkar
+        </h1>
+        <p class="mt-3 text-base md:text-lg text-gray-700">
+          Building in AI (since pre-OpenAI days... wild times), got business advice from Sama over a cold email (yes he works wih you) and passionate about startups and their stories.
+        </p>
+        <div class="mt-3 flex items-center gap-4 text-sm text-gray-700">
+          <a href="https://linkedin.com/in/suyog-savalkar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#007AFF]">
+            LinkedIn
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <a href="https://iamsuyog.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[#007AFF]">
+            Portfolio
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- What I am proposing -->
+      <section id="proposal" class="scroll-mt-24 py-6 md:py-5">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">What is the proposition?</h2>
+        <p class="mt-4 text-gray-700">
+           A "OpenAI for Student Founders" pilot that provides tailored resources, discounted credits, events and mentorship to help student entrepreneurs leverage AI in their ventures, fostering innovation, support and growth within the college startup ecosystem.
+        </p>
+      </section>
+
+      <!-- Bullet points of data -->
+      <section id="data" class="scroll-mt-24 py-6 md:py-5" data-default-href="">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Why should we care?</h2>
+        <ul class="mt-4 list-disc pl-6 text-gray-700 space-y-2">
+          <li data-bullet-href="">An increasing share of funded AI startups are being founded by university students — giving OpenAI a unique opportunity to engage, partner and support this emerging founder segment early.</li>
+          <li data-bullet-href="https://www.businessinsider.com/yc-founders-younger-under-more-pressure-beacause-ai-2025-8?utm_source=chatgpt.com">Y Combinator reported a 110% year-over-year increase in founders aged 18-22 in its recent batch, with the median founder age dropping from 30 to 24.</li>
+          <li data-bullet-href="https://www.ycombinator.com/early-decision">YC launched Early Decision so students can get accepted (and funded) while in school, then join after graduating.</li>
+          <li data-bullet-href="">A clear signal that college-age founders are becoming a core part of the modern startup pipeline</li>
+          <li data-bullet-href="https://www.dormroomfund.com/">Student funds convert into real venture outcomes. Dorm Room Fund (DRF) says its portfolio has raised $6B+ in follow-on capital, underscoring that “student-founded” ≠ toy projects and that the campus pipeline compounds.</li>
+        </ul>
+      </section>
+
+      <!-- Bullet points of achievement -->
+      <section id="achievements" class="scroll-mt-24 py-6 md:py-5">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Why me?</h2>
+        <ul class="mt-4 list-disc pl-6 text-gray-700 space-y-2">
+          <li data-bullet-href="">Pitched my first movie script in Bollywood at 14.</li>
+          <li data-bullet-href="">Got 5000 monthly spotify listeners at 17.</li>
+          <li data-bullet-href="">Founded and sold an AI chatbot agency at 19.</li>
+          <li data-bullet-href="https://www.producthunt.com/products/currsive/launches/currsive">Founded Currsive, an AI audio blogging platform at 20.</li>
+          <li data-bullet-href="">Worked at two of India's biggest neo-banks as a Product Intern at 22.</li>
+          <li data-bullet-href="https://youtu.be/CbqXDIMJXIo?si=L5kD__tThFWaJ3nU">Started a podcast at Michigan to share founder stories with the world.</li>
+        </ul>
+      </section>
+
+      <!-- CV / Resume preview -->
+      <section id="cv" class="scroll-mt-24 py-6 md:py-5">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">CV</h2>
+        <div class="mt-4">
+          <div id="cv-preview" class="group relative cursor-pointer" role="button" tabindex="0" aria-label="Open CV preview">
+            <object data="Suyog_Savalkar_CV.pdf" type="application/pdf" class="w-full h-72 md:h-96 border border-gray-200 rounded">
+              <div class="w-full h-72 md:h-96 flex items-center justify-center text-gray-600">
+                PDF preview not supported. Click to open in modal.
+              </div>
+            </object>
+            <div class="pointer-events-none absolute inset-0 rounded ring-0 group-hover:ring-2 group-hover:ring-indigo-500/40 transition"></div>
+            <div class="mt-2 text-sm text-gray-500">Click preview to open full-screen modal.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="py-12 text-sm text-gray-500">
+        © <span id="year"></span> Made with ❤️ using Codex
+      </footer>
+    </main>
+
+    <!-- Modal for CV -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center">
+      <div class="absolute inset-0 bg-black/60" data-close="true"></div>
+      <div class="relative mx-auto w-[min(94vw,1000px)] h-[min(90vh,900px)] bg-white rounded shadow-lg overflow-hidden">
+        <button id="cv-modal-close" class="absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 rounded hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Close CV modal" type="button">&times;</button>
+        <object data="Suyog_Savalkar_CV.pdf" type="application/pdf" class="w-full h-full">
+          <div class="w-full h-full flex items-center justify-center p-6 text-center text-gray-700">
+            Unable to render PDF here. <a href="Suyog_Savalkar_CV.pdf" target="_blank" rel="noopener" class="ml-1 text-indigo-600 hover:text-indigo-700 underline">Open in new tab</a>.
+          </div>
+        </object>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Add a link icon after each sentence in the Why section
+      (function () {
+        const section = document.querySelector('#data');
+        if (!section) return;
+        const defaultHref = section.getAttribute('data-default-href') || '';
+        const items = section.querySelectorAll('ul > li');
+
+        items.forEach((li, liIndex) => {
+          const raw = (li.textContent || '').trim();
+          // If a single link should apply to the whole bullet, use data-bullet-href (or data-href)
+          const bulletHref = li.getAttribute('data-bullet-href') || li.getAttribute('data-href');
+          if (bulletHref) {
+            const a = document.createElement('a');
+            a.href = bulletHref;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'ml-1 inline-flex align-middle text-[#007AFF] hover:text-[#0066D6] focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-sm';
+            a.setAttribute('aria-label', `Open link for bullet ${liIndex + 1}`);
+            a.innerHTML = `
+              <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4"><path d="M10 16H11V14H10C9.67 14 8 13.9 8 12C8 10.17 9.54 10 10 10H11V8H10C8.39 8 6 9.07 6 12C6 14.94 8.39 16 10 16M13 16H14C15.61 16 18 14.94 18 12C18 9.07 15.61 8 14 8H13V10H14C14.33 10 16 10.1 16 12C16 13.83 14.46 14 14 14H13V16M9 13H15V11H9V13M8.17 2.76C9.39 2.26 10.69 2 12 2C13.31 2 14.61 2.26 15.83 2.76C17.04 3.26 18.14 4 19.07 4.93C20 5.86 20.74 6.96 21.24 8.17C21.74 9.39 22 10.69 22 12C22 14.65 20.95 17.2 19.07 19.07C17.2 20.95 14.65 22 12 22C10.69 22 9.39 21.74 8.17 21.24C6.96 20.74 5.86 20 4.93 19.07C3.05 17.2 2 14.65 2 12C2 9.35 3.05 6.8 4.93 4.93C5.86 4 6.96 3.26 8.17 2.76M6.34 17.66C7.84 19.16 9.88 20 12 20C14.12 20 16.16 19.16 17.66 17.66C19.16 16.16 20 14.12 20 12C20 9.88 19.16 7.84 17.66 6.34C16.16 4.84 14.12 4 12 4C9.88 4 7.84 4.84 6.34 6.34C4.84 7.84 4 9.88 4 12C4 14.12 4.84 16.16 6.34 17.66Z" /></svg>`;
+            li.appendChild(a);
+            li.append(' ');
+            return;
+          }
+          if (!raw) return;
+          // Optional per-sentence links via data-hrefs; if absent, leave bullet as-is
+          const hrefsAttr = li.getAttribute('data-hrefs');
+          if (!hrefsAttr) return;
+          const hrefs = hrefsAttr ? hrefsAttr.split('|').map(s => s.trim()) : [];
+
+          // Split into sentences (keeps ending punctuation if present)
+          const parts = raw.match(/[^.!?]+[.!?]*/g) || [raw];
+          li.textContent = '';
+
+          parts.forEach((part, i) => {
+            const text = part.trim();
+            if (!text) return;
+
+            const span = document.createElement('span');
+            span.textContent = text;
+            li.appendChild(span);
+
+            const url = hrefs[i] || defaultHref;
+            if (url) {
+              const a = document.createElement('a');
+              a.href = url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.className = 'ml-1 inline-flex align-middle text-[#007AFF] hover:text-[#0066D6] focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-sm';
+              a.setAttribute('aria-label', `Open link for sentence ${i + 1}`);
+              a.innerHTML = `
+                <svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4"><path d="M10 16H11V14H10C9.67 14 8 13.9 8 12C8 10.17 9.54 10 10 10H11V8H10C8.39 8 6 9.07 6 12C6 14.94 8.39 16 10 16M13 16H14C15.61 16 18 14.94 18 12C18 9.07 15.61 8 14 8H13V10H14C14.33 10 16 10.1 16 12C16 13.83 14.46 14 14 14H13V16M9 13H15V11H9V13M8.17 2.76C9.39 2.26 10.69 2 12 2C13.31 2 14.61 2.26 15.83 2.76C17.04 3.26 18.14 4 19.07 4.93C20 5.86 20.74 6.96 21.24 8.17C21.74 9.39 22 10.69 22 12C22 14.65 20.95 17.2 19.07 19.07C17.2 20.95 14.65 22 12 22C10.69 22 9.39 21.74 8.17 21.24C6.96 20.74 5.86 20 4.93 19.07C3.05 17.2 2 14.65 2 12C2 9.35 3.05 6.8 4.93 4.93C5.86 4 6.96 3.26 8.17 2.76M6.34 17.66C7.84 19.16 9.88 20 12 20C14.12 20 16.16 19.16 17.66 17.66C19.16 16.16 20 14.12 20 12C20 9.88 19.16 7.84 17.66 6.34C16.16 4.84 14.12 4 12 4C9.88 4 7.84 4.84 6.34 6.34C4.84 7.84 4 9.88 4 12C4 14.12 4.84 16.16 6.34 17.66Z" /></svg>`;
+              li.appendChild(a);
+              li.append(' ');
+            }
+          });
+        });
+      })();
+
+      // Why me (Achievements): use data-bullet-href; blank => no icon, link => blue icon
+      (function () {
+        const items = document.querySelectorAll('#achievements ul > li');
+        items.forEach((li, idx) => {
+          const href = (li.getAttribute('data-bullet-href') || '').trim();
+          if (!href) return;
+          const a = document.createElement('a');
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'ml-1 inline-flex align-middle text-[#007AFF] hover:text-[#0066D6] focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-sm';
+          a.setAttribute('aria-label', `Open link for achievement ${idx + 1}`);
+          a.innerHTML = `
+            <svg fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" class=\"w-4 h-4\"><path d=\"M10 16H11V14H10C9.67 14 8 13.9 8 12C8 10.17 9.54 10 10 10H11V8H10C8.39 8 6 9.07 6 12C6 14.94 8.39 16 10 16M13 16H14C15.61 16 18 14.94 18 12C18 9.07 15.61 8 14 8H13V10H14C14.33 10 16 10.1 16 12C16 13.83 14.46 14 14 14H13V16M9 13H15V11H9V13M8.17 2.76C9.39 2.26 10.69 2 12 2C13.31 2 14.61 2.26 15.83 2.76C17.04 3.26 18.14 4 19.07 4.93C20 5.86 20.74 6.96 21.24 8.17C21.74 9.39 22 10.69 22 12C22 14.65 20.95 17.2 19.07 19.07C17.2 20.95 14.65 22 12 22C10.69 22 9.39 21.74 8.17 21.24C6.96 20.74 5.86 20 4.93 19.07C3.05 17.2 2 14.65 2 12C2 9.35 3.05 6.8 4.93 4.93C5.86 4 6.96 3.26 8.17 2.76M6.34 17.66C7.84 19.16 9.88 20 12 20C14.12 20 16.16 19.16 17.66 17.66C19.16 16.16 20 14.12 20 12C20 9.88 19.16 7.84 17.66 6.34C16.16 4.84 14.12 4 12 4C9.88 4 7.84 4.84 6.34 6.34C4.84 7.84 4 9.88 4 12C4 14.12 4.84 16.16 6.34 17.66Z\" /></svg>`;
+          li.appendChild(a);
+          li.append(' ');
+        });
+      })();
+
+      // CV modal open/close
+      (function () {
+        const preview = document.getElementById('cv-preview');
+        const modal = document.getElementById('cv-modal');
+        const closeBtn = document.getElementById('cv-modal-close');
+        const overlay = modal ? modal.querySelector('[data-close]') : null;
+        if (!preview || !modal) return;
+
+        const open = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+        const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+
+        preview.addEventListener('click', open);
+        preview.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }});
+        closeBtn && closeBtn.addEventListener('click', close);
+        overlay && overlay.addEventListener('click', close);
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+      })();
+
+      // Nav horizontal scroll controls
+      (function () {
+        const nav = document.getElementById('top-nav');
+        const left = document.getElementById('nav-scroll-left');
+        const right = document.getElementById('nav-scroll-right');
+        if (!nav || !left || !right) return;
+
+        const SCROLL_BY = 160;
+        const hide = (el) => { el.classList.add('opacity-0','pointer-events-none'); };
+        const show = (el) => { el.classList.remove('opacity-0','pointer-events-none'); };
+        const update = () => {
+          const atStart = nav.scrollLeft <= 0;
+          const atEnd = Math.ceil(nav.scrollLeft + nav.clientWidth) >= nav.scrollWidth;
+          atStart ? hide(left) : show(left);
+          atEnd ? hide(right) : show(right);
+        };
+        left.addEventListener('click', () => { nav.scrollBy({ left: -SCROLL_BY, behavior: 'smooth' }); });
+        right.addEventListener('click', () => { nav.scrollBy({ left: SCROLL_BY, behavior: 'smooth' }); });
+        nav.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        // init
+        update();
+      })();
+
+      // AI TLDR modal: Thinking... shimmer then type message
+      (function () {
+        const trigger = document.getElementById('ai-tldr-trigger');
+        if (!trigger) return;
+
+        const modal = document.createElement('div');
+        modal.id = 'ai-tldr-modal';
+        modal.className = 'fixed inset-0 z-50 hidden items-center justify-center';
+        modal.innerHTML = `
+          <div class="absolute inset-0 bg-black/60" data-close="true"></div>
+          <div class="relative mx-auto w-[min(94vw,720px)] bg-white rounded shadow-lg">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+              <h3 class="text-base font-semibold">AI TLDR</h3>
+              <button id="ai-tldr-close" class="inline-flex items-center justify-center w-8 h-8 rounded hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" aria-label="Close AI TLDR" type="button">&times;</button>
+            </div>
+            <div class="px-5 py-6">
+              <div id="ai-tldr-thinking" class="text-lg font-medium text-gray-700">
+                <span class="shimmer">Thinking...</span>
+              </div>
+              <div id="ai-tldr-output" class="mt-3 text-lg text-gray-900 whitespace-pre-wrap"></div>
+            </div>
+          </div>`;
+        document.body.appendChild(modal);
+
+        const overlay = modal.querySelector('[data-close]');
+        const closeBtn = modal.querySelector('#ai-tldr-close');
+        const thinkingEl = modal.querySelector('#ai-tldr-thinking');
+        const outputEl = modal.querySelector('#ai-tldr-output');
+        const TLDR_TEXT = 'Great profile. Loves AI. Great fit for OpenAI. Hire him! - Gpt5';
+
+        let timer;
+        const open = () => {
+          // reset
+          thinkingEl.classList.remove('hidden');
+          outputEl.textContent = '';
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          clearTimeout(timer);
+          timer = setTimeout(() => typeText(TLDR_TEXT, 18), 800);
+        };
+        const close = () => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          clearTimeout(timer);
+        };
+        const typeText = (text, speedMs) => {
+          thinkingEl.classList.add('hidden');
+          outputEl.textContent = '';
+          let i = 0;
+          const step = () => {
+            if (i <= text.length) {
+              outputEl.textContent = text.slice(0, i);
+              i++;
+              timer = setTimeout(step, speedMs);
+            }
+          };
+          step();
+        };
+
+        trigger.addEventListener('click', open);
+        overlay.addEventListener('click', close);
+        closeBtn.addEventListener('click', close);
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+      })();
+    </script>
+  </body>
+  </html>
